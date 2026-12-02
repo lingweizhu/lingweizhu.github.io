@@ -69,12 +69,12 @@ h1, h2, h3, p, figure { margin: 0; }
   z-index: -1;
   inset: 0;
   background: url("media/photos/shanghai.jpg") center 46% / cover no-repeat;
-  opacity: .065;
+  opacity: .09;
   content: "";
   pointer-events: none;
 }
 
-.hero { display: grid; grid-template-columns: clamp(136px, 17vw, 210px) minmax(0, 1fr); align-items: start; gap: clamp(1.5rem, 4vw, 3.4rem); padding-block: 3.75rem 3rem; }
+.hero { display: grid; grid-template-columns: clamp(136px, 17vw, 210px) minmax(0, 1fr) clamp(152px, 17vw, 215px); align-items: start; gap: clamp(1.5rem, 4vw, 3.4rem); padding-block: 3.75rem 3rem; }
 .portrait { width: 100%; height: auto; border-radius: 3px; }
 .hero h1, .subpage h1 { font: 500 clamp(2.4rem, 5vw, 4.2rem)/1.02 var(--display); letter-spacing: -.035em; }
 .hero h1 span { display: inline-block; margin-left: .4em; color: var(--muted); font: 400 .37em/1.25 var(--display); letter-spacing: 0; vertical-align: .17em; }
@@ -95,7 +95,7 @@ h1, h2, h3, p, figure { margin: 0; }
   padding-block: 1.7rem 3.5rem;
   border-top: 1px solid var(--line);
 }
-.home-columns h2 { font: 400 1.65rem/1.15 var(--display); letter-spacing: -.025em; }
+.home-columns h2, .external-links h2 { font: 400 1.65rem/1.15 var(--display); letter-spacing: -.025em; }
 .news { grid-area: news; }
 .publications { grid-area: publications; border-inline: 1px solid var(--line); padding-inline: 1.65rem; }
 .coauthors { grid-area: coauthors; }
@@ -103,16 +103,16 @@ h1, h2, h3, p, figure { margin: 0; }
 .section-head > a { font-size: .84rem; }
 .byline-note { margin-top: .38rem; color: var(--muted); font-size: .84rem; }
 
-.news-list, .coauthor-list, .references, .organization-links { list-style: none; padding: 0; }
-.news-list, .coauthor-list { margin: .8rem 0 0; }
-.news-list li, .coauthor-list li { padding: .72rem 0; border-top: 1px solid var(--line); }
+.news-list, .coauthor-list, .references, .organization-links, .external-links-list { list-style: none; padding: 0; }
+.news-list, .coauthor-list, .external-links-list { margin: .8rem 0 0; }
+.news-list li, .coauthor-list li, .external-links-list li { padding: .72rem 0; border-top: 1px solid var(--line); }
 .news-list time { display: block; margin-bottom: .18rem; color: var(--muted); font-size: .87rem; font-variant-numeric: tabular-nums; }
 .news-list li { font-size: .91rem; }
 .organization-links { display: flex; flex-wrap: wrap; gap: .5rem; margin: .65rem 0 0; }
 .organization-links a { display: inline-flex; align-items: center; justify-content: center; gap: .36rem; min-width: 42px; padding: .28rem .44rem; border: 1px solid var(--line); border-radius: 3px; color: var(--ink); font-size: .81rem; font-weight: 600; text-decoration: none; }
 .organization-links a:hover { border-color: #89959f; }
 .organization-links img { width: 21px; height: 21px; object-fit: contain; }
-.coauthor-list a { font-size: .94rem; font-weight: 600; }
+.coauthor-list a, .external-links-list a { font-size: .94rem; font-weight: 600; }
 .coauthor-list span { display: block; font-size: .84rem; color: var(--muted); }
 
 .paper-list { margin-top: .8rem; }
@@ -138,7 +138,6 @@ h1, h2, h3, p, figure { margin: 0; }
 .photo-list { display: grid; grid-template-columns: 1.2fr 1fr 1fr; align-items: start; gap: 1.4rem; margin-top: 1.9rem; }
 .photo-list a { display: block; }
 .photo-list img { width: 100%; height: auto; }
-.photo-list figcaption { padding-top: .45rem; font-size: .9rem; color: var(--muted); }
 .photo-list figure:first-child { grid-row: span 2; }
 .photo-list figure:last-child { grid-column: 2 / -1; max-width: 520px; }
 
@@ -147,6 +146,10 @@ h1, h2, h3, p, figure { margin: 0; }
 
 @media (max-width: 920px) {
   .wrap { width: calc(100% - 56px); }
+  .hero { grid-template-columns: clamp(136px, 17vw, 210px) minmax(0, 1fr); }
+  .external-links { grid-column: 1 / -1; }
+  .external-links-list { display: flex; flex-wrap: wrap; gap: 0 1.25rem; border-top: 1px solid var(--line); }
+  .external-links-list li { border-top: 0; padding-block: .45rem; }
   .home-columns {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
     grid-template-areas: "news publications" "coauthors publications";
