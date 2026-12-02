@@ -69,7 +69,7 @@ h1, h2, h3, p, figure { margin: 0; }
   z-index: -1;
   inset: 0;
   background: url("media/photos/shanghai.jpg") center 46% / cover no-repeat;
-  opacity: .09;
+  opacity: .15;
   content: "";
   pointer-events: none;
 }
@@ -136,11 +136,10 @@ h1, h2, h3, p, figure { margin: 0; }
 
 .subpage { min-height: calc(100vh - 140px); padding-block: 3.3rem 4.5rem; }
 .subpage > p { margin-top: 1.1rem; max-width: 65ch; }
-.photo-list { display: grid; grid-template-columns: 1.2fr 1fr 1fr; align-items: start; gap: 1.4rem; margin-top: 1.9rem; }
+.photo-list { columns: 3; column-gap: 1.4rem; margin-top: 1.9rem; }
+.photo-list figure { break-inside: avoid; margin-bottom: 1.4rem; }
 .photo-list a { display: block; }
 .photo-list img { width: 100%; height: auto; }
-.photo-list figure:first-child { grid-row: span 2; }
-.photo-list figure:last-child { grid-column: 2 / -1; max-width: 520px; }
 
 .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
 .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1.5rem; padding-block: 1.2rem; font-size: .86rem; }
@@ -158,6 +157,7 @@ h1, h2, h3, p, figure { margin: 0; }
     row-gap: 1.5rem;
   }
   .publications { border-right: 0; padding-right: 0; }
+  .photo-list { columns: 2; }
 }
 
 @media (max-width: 650px) {
@@ -173,9 +173,7 @@ h1, h2, h3, p, figure { margin: 0; }
   .publications { border-inline: 0; padding-inline: 0; }
   .paper { grid-template-columns: minmax(0, 1fr) 82px; gap: .65rem; }
   .subpage { padding-block: 2rem 3rem; }
-  .photo-list { grid-template-columns: 1fr; gap: 1.3rem; }
-  .photo-list figure:first-child { grid-row: auto; }
-  .photo-list figure:last-child { grid-column: auto; max-width: none; }
+  .photo-list { columns: 1; }
 }
 
 @media (max-width: 375px) {
